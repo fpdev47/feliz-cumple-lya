@@ -26,7 +26,7 @@
 <style>
 :root{
   --blush:#fde7ef; --cream:#fff8f1; --pink:#f39bbb; --rose:#e66f9a; --lilac:#b9a2f3;
-  --butter:#ffe39a; --sky:#cfe8ff; --mint:#c9efdf; --ink:#5a4560; --soft:#8a7590;
+  --butter:#ffe39a; --sky:#cfe8ff; --mint:#c9efdf; --ink:#5a4560; --soft:#6c5872;
   --hand:'Caveat',cursive; --round:'Fredoka',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif;
   --safe-b:env(safe-area-inset-bottom,0px);
 }
@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 #hero::before,#hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;pointer-events:none}
 #hero::before{width:60vw;height:60vw;background:#e7dcff;left:-20vw;top:30%}
 #hero::after{width:55vw;height:55vw;background:#fff0c4;right:-18vw;top:8%}
-#gift{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;z-index:1}
+#gift{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer;z-index:1}
 .hero-top,.hero-bottom{position:absolute;left:0;right:0;text-align:center;z-index:2;pointer-events:none;padding:0 20px}
 .hero-top{top:calc(env(safe-area-inset-top,0px) + 5.5vh)}
 .hero-bottom{bottom:calc(var(--safe-b) + 5vh)}
@@ -64,7 +64,7 @@ body.opened .swap .after.late{transition-delay:1.6s}
 .big-age b{color:var(--rose)}
 .scroll-cue{margin-top:8px;font-size:14px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
 .scroll-cue i{display:block;width:22px;height:22px;border-right:3px solid var(--pink);border-bottom:3px solid var(--pink);transform:rotate(45deg);animation:bob 1.4s ease-in-out infinite;border-radius:2px}
-@keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-135deg)}}
 #fallbackGift{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font-size:120px;background:none;border:0;cursor:pointer;animation:pulse 1.6s infinite}
 body.no3d #fallbackGift{display:block}
 body.no3d.opened #fallbackGift{animation:none;transform:translate(-50%,-50%) scale(1.15)}
@@ -75,17 +75,25 @@ body.opened main{display:block}
 .wrap{max-width:520px;margin:0 auto;padding:0 20px}
 html.snap{scroll-snap-type:y mandatory}
 .slide{position:relative;min-height:100vh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:safe center;
-  padding:calc(env(safe-area-inset-top,0px) + 30px) 0 calc(var(--safe-b) + 34px);overflow:hidden}
+  padding:calc(env(safe-area-inset-top,0px) + 26px) 0 calc(var(--safe-b) + 62px);overflow:hidden;perspective:1000px}
 #hero{scroll-snap-align:start}
 #dots{position:fixed;right:7px;top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:7px}
 body.opened #dots{display:flex}
 #dots i{width:6px;height:6px;border-radius:50%;background:rgba(214,98,143,.28);transition:all .3s}
 #dots i.on{background:var(--rose);height:18px;border-radius:4px}
-.next-cue{position:absolute;left:50%;bottom:calc(var(--safe-b) + 10px);translate:-50% 0;color:var(--pink);font-size:20px;opacity:.7;animation:nudge 1.8s ease-in-out infinite;pointer-events:none}
+.swipe{position:absolute;left:50%;bottom:calc(var(--safe-b) + 14px);translate:-50% 0;z-index:5;display:flex;align-items:center;gap:7px;white-space:nowrap;
+  font-family:var(--round);font-weight:600;font-size:14px;color:var(--rose);background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  padding:7px 16px 7px 11px;border-radius:999px;box-shadow:0 4px 16px rgba(214,98,143,.2);pointer-events:none;transition:opacity .5s}
+.swipe .finger{display:inline-block;font-size:18px;animation:swipeUp 1.5s cubic-bezier(.4,0,.2,1) infinite}
+.swipe .arr{display:inline-block;animation:arrUp 1.5s ease-in-out infinite}
+@keyframes swipeUp{0%{transform:translateY(9px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@keyframes arrUp{50%{transform:translateY(-4px)}}
+.slide:not(.active) .swipe{opacity:0}
+.slide>.wrap{will-change:transform,opacity;transform-origin:50% 50%}
 @keyframes nudge{50%{transform:translateY(5px)}}
 h2{font-family:var(--round);font-weight:700;font-size:clamp(30px,8.6vw,40px);line-height:1.12;margin:0 0 14px;color:var(--ink);text-wrap:balance}
 h3{font-family:var(--round);font-weight:600;font-size:27px;line-height:1.15;margin:0 0 10px;text-wrap:balance}
-.eyebrow{font-family:var(--hand);font-size:25px;color:var(--rose);margin-bottom:4px;line-height:1}
+.eyebrow{font-family:var(--hand);font-weight:700;font-size:25px;color:var(--rose);margin-bottom:4px;line-height:1}
 p{margin:0 0 14px}
 .lead{font-size:18px}
 .center{text-align:center}
@@ -103,7 +111,7 @@ p{margin:0 0 14px}
 .album:nth-of-type(odd){background:radial-gradient(circle,#e4dbfb 1.3px,transparent 1.6px) 0 0/20px 20px,#fdfbff}
 .album .head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:22px}
 .album h3{margin:0;font-size:25px}
-.pnote{font-family:var(--hand);font-size:19px;line-height:1.05;background:#fff2b3;padding:8px 10px 10px;rotate:5deg;box-shadow:0 6px 12px rgba(90,69,96,.12);flex:0 0 auto;max-width:44%;text-align:center}
+.pnote{font-family:var(--hand);font-weight:700;font-size:19px;line-height:1.05;background:#fff2b3;padding:8px 10px 10px;rotate:5deg;box-shadow:0 6px 12px rgba(90,69,96,.12);flex:0 0 auto;max-width:44%;text-align:center}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px;align-items:center}
 .polaroid{display:block;width:var(--w,100%);background:#fff;padding:7px 7px 0;margin:0 auto;border:0;cursor:zoom-in;
   box-shadow:0 2px 4px rgba(90,69,96,.07),0 12px 26px rgba(90,69,96,.15);rotate:var(--r,0deg);translate:var(--x,0) var(--y,0);position:relative;z-index:var(--z,1);
@@ -113,7 +121,7 @@ p{margin:0 0 14px}
 .polaroid.kraft{background:#f3e6d3}
 .polaroid.round img{border-radius:10px}
 .polaroid img{width:100%;height:auto;max-height:24svh;object-fit:cover;background:#f4ecef;aspect-ratio:var(--ar)}
-.polaroid .cap{font-family:var(--hand);font-size:17.5px;line-height:1.05;padding:6px 2px 9px;text-align:center;color:var(--capc,var(--ink));min-height:36px;display:flex;align-items:center;justify-content:center}
+.polaroid .cap{font-family:var(--hand);font-weight:700;font-size:18.5px;line-height:1.05;padding:6px 2px 9px;text-align:center;color:var(--capc,var(--ink));min-height:36px;display:flex;align-items:center;justify-content:center}
 /* decorations */
 .polaroid.tape::before{content:"";position:absolute;top:-9px;left:50%;width:58px;height:20px;transform:translateX(-50%) rotate(-4deg);
   background:var(--tape);opacity:.85;-webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0);mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
@@ -134,10 +142,17 @@ p{margin:0 0 14px}
 #viaje .poem{font-size:21px}
 #abuelo{background:linear-gradient(180deg,#e9f3ff 0%,#f6efff 55%,#fff6ec 100%);text-align:center}
 #abuelo .rays{position:absolute;left:50%;top:-30%;width:160vw;height:90%;translate:-50% 0;background:radial-gradient(closest-side,rgba(255,246,214,.95),rgba(255,246,214,0));pointer-events:none}
-#abuelo p{font-family:var(--hand);font-size:clamp(25px,7vw,30px);line-height:1.3;color:var(--ink);margin:0 0 18px}
+#abuelo p{font-size:18.5px;line-height:1.55;color:var(--ink);margin:0 0 12px}
+.gpola{position:relative;width:min(54vw,30svh,240px);margin:24px auto 22px;background:#fff;padding:9px 9px 0;rotate:-3deg;
+  box-shadow:0 0 0 1px rgba(90,69,96,.04),0 16px 34px rgba(90,69,96,.2),0 0 70px 10px rgba(255,226,150,.55)}
+.gpola::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(3deg);background:#f6dca0;opacity:.9;z-index:2}
+.gpola img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+.gpola figcaption{font-family:var(--hand);font-weight:700;font-size:22px;color:var(--ink);text-align:center;padding:7px 0 10px}
+.gpola .dove{position:absolute;right:-22px;top:-20px;font-size:38px;z-index:3;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 3px rgba(0,0,0,.15))}
+#abuelo figure{margin-left:auto;margin-right:auto}
 .dove{font-size:44px;animation:floaty 4s ease-in-out infinite;display:inline-block}
 @keyframes floaty{50%{transform:translateY(-10px) rotate(-4deg)}}
-.letter .cont{font-family:var(--hand);font-size:20px;color:var(--soft);text-align:right;margin:0}
+.letter .cont{font-family:var(--hand);font-weight:700;font-size:21px;color:var(--soft);text-align:right;margin:0}
 .cloud{position:absolute;z-index:0;background:#fff;border-radius:999px;opacity:.85;filter:blur(.3px);animation:drift linear infinite}
 .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
 .cloud::before{width:55%;height:150%;left:14%;bottom:20%}
@@ -154,7 +169,7 @@ p{margin:0 0 14px}
 .window .glass{border-radius:106px / 126px;overflow:hidden;position:relative;transform:translateZ(0)}
 .window img{width:100%;aspect-ratio:3/4;object-fit:cover}
 .window .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px #dfe6ef,inset 0 6px 20px rgba(0,0,0,.18);background:linear-gradient(120deg,rgba(255,255,255,.35) 0 18%,transparent 30% 100%);pointer-events:none}
-.photo-cap{font-family:var(--hand);font-size:23px;text-align:center;color:var(--soft);margin:4px 0 26px}
+.photo-cap{font-family:var(--hand);font-weight:700;font-size:23px;text-align:center;color:var(--soft);margin:4px 0 26px}
 
 /* star */
 #estrella{background:radial-gradient(120% 70% at 50% 40%,#3d3155 0%,#2a2140 70%,#231b36 100%);color:#fff6e6;overflow:hidden}
@@ -185,8 +200,9 @@ p{margin:0 0 14px}
   background-image:repeating-linear-gradient(transparent 0 33px,#f1dfe6 33px 34px);background-position:0 18px;
   box-shadow:0 2px 6px rgba(90,69,96,.06),0 20px 44px rgba(90,69,96,.13);transform:rotate(-.6deg)}
 .letter::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;transform:translateX(-50%) rotate(2deg);background:#cfe3ff;opacity:.85}
-.letter p{font-family:var(--hand);font-size:23.5px;line-height:34px;margin:0 0 34px}
-.letter .sign{text-align:right;margin:0;color:var(--rose);font-weight:700}
+.letter p{font-family:var(--body);font-size:18.5px;line-height:34px;margin:0 0 34px;color:var(--ink)}
+.letter p.hi{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--rose)}
+.letter .sign{text-align:right;margin:0;color:var(--rose);font-weight:700;font-family:var(--hand);font-size:26px}
 
 /* envelope */
 #sorpresa{text-align:center}
@@ -212,8 +228,8 @@ p{margin:0 0 14px}
 .gift-msg.show{max-height:600px;opacity:1}
 .gift-card{margin:-30px auto 0;width:min(90vw,380px);background:#fff;border-radius:22px;padding:28px 22px 24px;box-shadow:0 18px 40px rgba(90,69,96,.14);position:relative}
 .gift-card h3{color:var(--rose)}
-.wink{font-family:var(--hand);font-size:21px;color:var(--soft);margin:6px 0 0}
-.tap-note{font-family:var(--hand);font-size:22px;color:var(--soft);margin-top:14px}
+.wink{font-family:var(--hand);font-weight:700;font-size:21px;color:var(--soft);margin:6px 0 0}
+.tap-note{font-family:var(--hand);font-weight:700;font-size:22px;color:var(--soft);margin-top:14px}
 
 /* cake */
 #deseo{text-align:center}
@@ -278,7 +294,7 @@ body.opened #musicBtn{display:flex}
   <div class="hero-bottom">
     <div class="swap">
       <div class="before"><div class="pill">✨ toca el regalo ✨</div><div class="hint">o gíralo con el dedito</div></div>
-      <div class="after late"><div class="big-age">tu <b>primer añito</b> 🎂</div><div class="scroll-cue">desliza<i></i></div></div>
+      <div class="after late"><div class="big-age">tu <b>primer añito</b> 🎂</div><div class="scroll-cue">desliza hacia arriba <span style="font-size:18px">👆</span><i style="transform:rotate(-135deg);margin-top:6px"></i></div></div>
     </div>
   </div>
 </section>
@@ -289,10 +305,9 @@ body.opened #musicBtn{display:flex}
       <div class="eyebrow reveal">un añito de ti</div>
       <h2 class="reveal d1">Hace un año, el mundo se volvió más dulce</h2>
       <p class="lead reveal d2">Llegaste tú, Lya, chiquitica y llena de luz. Y en solo doce meses ya fuiste científica, chef, conejita, abejita, princesa y exploradora.</p>
-      <p class="reveal d3">Aquí guardamos algunos de esos momentos, para que algún día los veas y sepas cuánto te quisimos desde el principio.</p>
+      <p class="reveal d3">Aquí guardamos algunos de esos momentos, para que algún día los veas y sepas cuánto te amamos desde el principio.</p>
       <div class="sparkle-divider reveal">✿ ✿ ✿</div>
     </div>
-    <span class="next-cue">⌄</span>
   </section>
 
   <div id="album"></div>
@@ -315,7 +330,6 @@ body.opened #musicBtn{display:flex}
         <span class="line">como queriendo saludar al cielo.</span>
       </p>
     </div>
-    <span class="next-cue">⌄</span>
   </section>
 
   <section class="slide sky v2" id="vuelo">
@@ -357,7 +371,7 @@ body.opened #musicBtn{display:flex}
     <div class="wrap">
       <div class="center"><div class="eyebrow reveal" style="margin-bottom:24px">una cartica para ti</div></div>
       <div class="letter reveal d1">
-        <p>Querida Lya:</p>
+        <p class="hi">Querida Lya:</p>
         <p>Hoy cumples tu primer añito y, aunque estés lejos de viaje, te mandamos desde aquí un abrazo del tamaño de todo ese cielo que viste por la ventana.</p>
         <p>Que nunca se te quiten las ganas de descubrir, de reírte con todo el cuerpo y de probar cosas nuevas.</p>
         <p class="cont">sigue… ⌄</p>
@@ -368,10 +382,10 @@ body.opened #musicBtn{display:flex}
   <section class="slide" id="abuelo">
     <div class="rays"></div>
     <div class="wrap">
-      <div class="dove reveal">🕊️</div>
-      <p class="reveal d1">Tu abuelo amaría estar aquí con todos nosotros, celebrándote.</p>
-      <p class="reveal d2">Y aunque no lo veas, desde el cielo te cuida todos los días, como nos cuida a todos.</p>
-      <p class="reveal d3">Cuando mires las nubes por la ventana del avión, mándale un besito: seguro te está sonriendo 🤍</p>
+      <div class="eyebrow reveal">alguien muy especial</div>
+      <figure class="gpola reveal d1"><img src="fotos/abuelo.jpg" alt="El abuelo de Lya, sonriendo" loading="lazy" decoding="async" width="1120" height="1400"><figcaption>tu abuelo 🤍</figcaption><span class="dove">🕊️</span></figure>
+      <p class="reveal d2">Tu abuelo amaría estar aquí con todos nosotros, celebrándote. Y aunque no lo veas, desde el cielo te cuida todos los días, como nos cuida a todos.</p>
+      <p class="reveal d3">Cuando mires las nubes por la ventana del avión, mándale un besito: seguro te está sonriendo.</p>
     </div>
   </section>
 
@@ -496,16 +510,39 @@ PAGES.forEach(([title,note],pg)=>{
 const slides=[document.getElementById('hero'),...document.querySelectorAll('main .slide')];
 const dots=document.getElementById('dots');
 slides.forEach(()=>dots.appendChild(document.createElement('i')));
-const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=slides.indexOf(e.target);[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k))}}),{threshold:.55});
+const mainSlides=slides.slice(1);
+mainSlides.forEach((sl,k)=>{
+  sl.dataset.fx=['rise','zoom','tilt','flip'][k%4];
+  if(k<mainSlides.length-1)sl.insertAdjacentHTML('beforeend','<div class="swipe" aria-hidden="true"><span class="finger">👆</span>desliza hacia arriba<span class="arr">↑</span></div>')});
+const dio=new IntersectionObserver(es=>es.forEach(e=>{
+  const sl=e.target;
+  if(e.isIntersecting){const k=slides.indexOf(sl);[...dots.children].forEach((d,j)=>d.classList.toggle('on',j===k));
+    sl.classList.add('active');sl.querySelectorAll('.reveal').forEach(r=>r.classList.add('in'))}
+  else{sl.classList.remove('active');sl.querySelectorAll('.reveal').forEach(r=>r.classList.remove('in'))}
+}),{threshold:.5});
 slides.forEach(x=>dio.observe(x));
+/* depth while swiping: each slide's content moves, scales or tilts as it enters and leaves */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let ticking=false;
+function depth(){ticking=false;const vh=innerHeight;
+  for(const sl of mainSlides){const w=sl.firstElementChild&&sl.querySelector(':scope>.wrap');if(!w)continue;
+    const p=sl.getBoundingClientRect().top/vh;
+    if(p>1.2||p<-1.2){continue}
+    const a=Math.min(1,Math.abs(p));let t='';
+    switch(sl.dataset.fx){
+      case 'zoom':t=`scale(${1-a*.22})`;break;
+      case 'tilt':t=`translateY(${p*vh*.18}px) rotate(${p*-7}deg)`;break;
+      case 'flip':t=`rotateX(${p*-38}deg) translateY(${p*vh*.1}px)`;break;
+      default:t=`translateY(${p*vh*.32}px) scale(${1-a*.06})`}
+    w.style.transform=t;w.style.opacity=(1-a*.75).toFixed(3)}}
+if(!reduce){addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(depth)}},{passive:true});addEventListener('resize',depth)}
+document.addEventListener('touchstart',()=>{},{passive:true});
 
 /* stars */
 const st=document.getElementById('stars');
 for(let i=0;i<46;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(-Math.random()*3)+'s';const z=1+Math.random()*2.5;s.style.width=s.style.height=z+'px';st.appendChild(s)}
 
 /* ---------- reveal on scroll ---------- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* reveals are driven by the active slide (see above) */
 
 /* ---------- music ---------- */
 const audio=document.getElementById('music'), mBtn=document.getElementById('musicBtn');
